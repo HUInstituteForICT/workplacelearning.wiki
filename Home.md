@@ -12,5 +12,10 @@ This documentation wiki is a work-in-progress and likely far from finished.
 * Front-end
   * Views
   * React components
+* Contributing
+  * Git-Flow
+  * Issues
+  * Pull requests
+
 
 
