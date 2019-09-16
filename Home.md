@@ -16,6 +16,10 @@ This documentation wiki is a work-in-progress and likely far from finished.
   * Git-Flow
   * Issues
   * Pull requests
+  * Code
+    * Style
+    * Patterns (e.g. single-action controllers, DI over Facades)
+
 
 
 
