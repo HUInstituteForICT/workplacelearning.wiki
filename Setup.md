@@ -52,8 +52,11 @@ Now start the other containers with
 docker-compose up -d
 ```
 
+Sometimes it is necessary for the next step to run ```docker-compose up -d``` again. This happens when the DB is not completely started.
+
 Create the database schema by running the migrations with
 ```
+# Yes, double php. First denotes container, second calls PHP executable
 docker-compose run php php artisan migrate:refresh --seed
 ```
 
@@ -62,7 +65,13 @@ Updating the database later on can be done by simply running
 docker-compose run php php artisan migrate
 ```
 
-Install should be finished  
+The install is almost finished, run the following command once to generate an encryption key:
+```
+docker-compose run php php artisan key:generate
+```
+
+We're done.
+
 You can now reach the following services:  
 
 | Service       | Location      | 
