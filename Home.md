@@ -22,4 +22,7 @@ This documentation wiki is a work-in-progress and likely far from finished.
 
 
 
+### Questions
+If you have any questions, please open an issue and mention @rogierknoester.
+
 
