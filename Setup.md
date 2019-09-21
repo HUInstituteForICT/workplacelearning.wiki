@@ -81,25 +81,26 @@ You can now reach the following services:
 | PhpMyAdmin    | localhost:8080|
 | Mailcatcher   | localhost:1080|
 
-
+When registering a new account is might be necessary to increase the account's rights to teacher or admin. This should be done through the PhpMyAdmin service. The login details of the database are found in the ```.env``` file.
 
 #### Compiling assets
-Javascript and CSS should be compiled before first use and after every asset update.
-This can be done using Laravel Mix.
+Javascript and CSS assets have compiled versions in the repository. This is a necessary evil currently and might change in the future.
+~Javascript and CSS should be compiled before first use and after every asset update.~
+Asset compilation can be done using Laravel Mix.
 
 This requires that the NPM modules are installed, install them with:
 ```
-docker exec -it wpl_php npm install
+docker-compose exec php yarn
 ```
-Or if NPM is available on host machine use `npm install`  
+Or if yarn is available on host machine use `yarn`  
 
 Now you can compile assets with
 ```
-docker exec -it wpl_php npm run dev
+docker-compose exec php yarn dev
 ```
 To keep compiling on changes
 ``` 
-docker exec -it wpl_php npm run watch
+docker-compose exec php yarn watch
 ```
 
 #### Translations
@@ -115,25 +116,7 @@ Laravel has three ways to use translations:
 - trans('namespace.key')
 - __('namespace.key') or __('string to translate') 
 
-with the latter using .json files first. Recommended is to only use the __('') function as it will check both json and normal translations files, removing the need to decide which helper to use.
-
-#### Xdebug
-It is possible to use Xdebug with docker and PHPStorm, follow the steps below to configure it correctly.
-
-Open the preferences (Mac: `command + ,` , Windows `ctrl + s`) and navigate to languages &amp; frameworks > php > servers  
-Now create a new server with:
-* Name: wpl
-* Host: localhost
-* Port: 80
-* Use path mappings: enabled
-    * Mapping: project root -> /var/www/
-    
-Now go to Language &amp; Frameworks > PHP > Debug, in the Xdebug settings set:
-* Debug port: 9000
-* Enable all 3 checkboxes
-
-Xdebug should now be ready to use, try it by setting a breakpoint in the code and opening a page that executes that code.
-
+with the latter using .json files first. We only use the __('') function as it will check both json and normal translations files, removing the need to decide which helper to use.
 
 
 ## Running the tests
@@ -141,7 +124,7 @@ Xdebug should now be ready to use, try it by setting a breakpoint in the code an
 Tests can be ran in the IDE by configuring PHPUnit in it.  
 Alternatively you can execute it in the PHP container by running:
 ```
-docker-compose run php php ./vendor/bin/phpunit
+docker-compose exec php ./vendor/bin/phpunit
 ```
 
 
