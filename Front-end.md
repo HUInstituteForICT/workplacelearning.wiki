@@ -1,5 +1,6 @@
 ## Front-end
 The application mainly uses server-side-rendered pages, rendered in Laravel's Blade engine. The files are found in `resources/views/`.
+Rendering views should be done with the `view($path)` helper. Additional data can be passed by calling `->with($key, $value)` on the returned object. The views should almost never retrieve data themselves, all data should be passed through the `with` calls.
 
 ### React
 Some elements in the application are simple React mini-applications. For example, the tip and programme pages, or the progress page.
