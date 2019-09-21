@@ -47,3 +47,6 @@ Tips can be activated for any cohort
 
 #### Programmes
 Teachers can access the programmes page. In here it is possible to manage each programme and the cohorts of the programme. For example, it is possible to disable a cohort for new sign ups. Cohorts can also have default activity values created. For example, an activity can have a resource person. Some resource persons are used in every internship, so they are created here as a default value. This helps in the analysis of the teachers and admins.
+
+#### Analysis
+For the purpose of analysis teachers can create analyses on the analysis dashboard. The analyses can be created with raw SQL queries or through a builder. The results of the analyses are shown with graphs.
