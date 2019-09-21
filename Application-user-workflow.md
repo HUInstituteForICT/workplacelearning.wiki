@@ -9,3 +9,6 @@ Users sign up through the register form or through their Canvas learning environ
 When registered the user needs to create a workplace and workplace learning period. These two contain the details of the internship of the student. For example, the duration and at which company or institute.
 
 Once this is set up the user can make use of the main functionality of the application: registering learning moments, also referred to as activities.
+The interface and input fields differ for Acting and Producing students. For example, Producing students select the duration of their activity. Acting students on the other hand, have the possibility to add a reflection to the activity.
+
+**_It is recommended to create test accounts on your local installation for both types to get acquainted with the differences that exist_**
