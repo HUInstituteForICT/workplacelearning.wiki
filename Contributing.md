@@ -32,7 +32,7 @@ If you are also the person who will write code for the issue, assign the issue t
 Fork the [project](https://github.com/HIInstituteForICT/workplacelearning) and clone it. Use git-flow to create a feature/* branch, if you're working on a feature. Write your code, and preferably add unit tests. When done, create a pull request from your feature branch.
 
 ##### Style
-Please use [PHP-CS-Fixer](https://github.com/FriendsOfPHP/PHP-CS-Fixer) before you commit. This can be made easier by, for example, using PHPStorm and using the PHP CS Fixer inspection to notify you style errors.
+Please use [PHP-CS-Fixer](https://github.com/FriendsOfPHP/PHP-CS-Fixer) before you commit. Using PHP CS Fixer can be made easy by, for example, using PHPStorm and using the PHP CS Fixer inspection to notify you style errors.
 Use the `.php_cs` config.
 
 
