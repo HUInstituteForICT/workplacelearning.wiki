@@ -7,7 +7,8 @@ This documentation wiki is a work-in-progress and likely far from finished.
 ### Content
 * [Application user flow](https://github.com/HUInstituteForICT/workplacelearning/wiki/Application-user-workflow)
 * [Setup](https://github.com/HUInstituteForICT/workplacelearning/wiki/setup)
-* Back-end
+* [Back-end](https://github.com/HUInstituteForICT/workplacelearning/wiki/back-end)
+  * Laravel conventions
   * User authentication and authorization
 * Front-end
   * Views
