@@ -88,7 +88,7 @@ Javascript and CSS assets have compiled versions in the repository. This is a ne
 ~Javascript and CSS should be compiled before first use and after every asset update.~
 Asset compilation can be done using Laravel Mix.
 
-This requires that the NPM modules are installed, install them with:
+This requires that the dependencies are installed, install them with:
 ```
 docker-compose exec php yarn
 ```
