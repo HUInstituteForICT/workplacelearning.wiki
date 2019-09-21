@@ -2,13 +2,15 @@
 
 These instructions will help setup the development environment using docker. It is also possible to run without docker, however no instructions are provided for that.
 
-### Prerequisites
+### Required
+The following items are required when using these instructions.
 
 - Docker (when using Windows make sure you're able to use Hyper-V)
-- 
 
 
 #### Recommended
+The following items are recommended to make your life easier.
+
 - PHPStorm to make use of pre-configured Xdebug
 - PHP >= 7.1 installed
 - Composer (http://getcomposer.org)
@@ -17,9 +19,9 @@ These instructions will help setup the development environment using docker. It 
 
 ### Installing
 
-**note:** For convenience sake the PHP container is able to run composer and yarn commands. However, it is often easier to run them outside of Docker.
+_**For convenience sake the PHP container is able to run composer and yarn commands. However, it is often easier to run them outside of Docker.**_
 
-First clone the repository
+First clone the repository (or use the HTTPS clone version)
 ```
 git clone git@github.com:HuInstituteForICT/workplacelearning.git
 ```
@@ -29,17 +31,21 @@ Enter the project folder
 cd workplacelearning
 ```
 
-Now build the PHP container and install the project dependencies in it with composer
+
+
+Copy the `.env.example` to `.env`. It is not yet necessary to configure the values inside.
+
+
+Install the PHP dependencies. This can be done through the PHP container, or if you have Composer installed locally through there.
 
 ```
+# First build the container as it does not exist yet, can take a while, grab a coffee.
 docker-compose build --no-cache php && docker-compose run php composer install
+
+or
+
+composer install
 ```
-
-Now copy the `.env.example` to `.env`.  
-You should only need to configure 2 values: `host_lan_ip` and `APP_KEY`  
-
-* `host_lan_ip` : Change it to the LAN IP address of your host machine.  
-* `APP_KEY` : run `docker-compose run php php artisan key:generate` to generate a random key 
 
 Now start the other containers with
 ```
