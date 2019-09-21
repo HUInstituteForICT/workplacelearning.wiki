@@ -5,7 +5,7 @@ This documentation wiki is a work-in-progress and likely far from finished.
 
 
 ### Content
-* Application user workflow
+* [Application user flow](https://github.com/HUInstituteForICT/workplacelearning/wiki/Application-user-workflow)
 * Setup
 * Back-end
   * User authentication and authorization
