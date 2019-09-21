@@ -13,13 +13,12 @@ This documentation wiki is a work-in-progress and likely far from finished.
 * [Front-end](https://github.com/HUInstituteForICT/workplacelearning/wiki/front-end)
   * Views
   * React components
-* Contributing
+* [Contributing](https://github.com/HUInstituteForICT/workplacelearning/wiki/contributing)
   * Git-Flow
   * Issues
-  * Pull requests
-  * Code
+  * Contributing code
     * Style
-    * Patterns (e.g. single-action controllers, DI over Facades)
+  * Pull requests
 
 
 
