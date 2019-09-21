@@ -26,3 +26,10 @@ Laravel has three ways to use translations:
 
 with the latter using .json files first. We only use the __('') function as it will check both json and normal translations files, removing the need to decide which helper to use.
 
+### User authentication and authorization
+By default users are authenticated through the normal Laravel methods. Additionally, a Canvas integration exists. This is only usable on the live platform.
+
+  
+Users are authorized to perform certain actions. By default users have the `user_level` of `0`. This means the user is a student. If the `user_level` is `1` then the user is also considered a teacher. With a `user_level` of `2` the user also has admin rights.
+
+
