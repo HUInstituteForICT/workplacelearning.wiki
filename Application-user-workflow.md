@@ -50,3 +50,7 @@ Teachers can access the programmes page. In here it is possible to manage each p
 
 #### Analysis
 For the purpose of analysis teachers can create analyses on the analysis dashboard. The analyses can be created with raw SQL queries or through a builder. The results of the analyses are shown with graphs.
+
+#### Admin
+Admin users can visit the admin page. Here it is possible to see the basic details of every registered user. It is possible to filter on several properties. When a user is selected it is possible to view the workplace learning periods and delete them if necessary.
+This is mostly used to manage test accounts and their generated data on the live platform.
