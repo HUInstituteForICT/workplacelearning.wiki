@@ -10,7 +10,7 @@ This documentation wiki is a work-in-progress and likely far from finished.
 * [Back-end](https://github.com/HUInstituteForICT/workplacelearning/wiki/back-end)
   * Laravel conventions
   * User authentication and authorization
-* Front-end
+* [Front-end](https://github.com/HUInstituteForICT/workplacelearning/wiki/front-end)
   * Views
   * React components
 * Contributing
