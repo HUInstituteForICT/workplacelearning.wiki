@@ -38,4 +38,4 @@ Use the `.php_cs` config.
 
 
 ### Pull requests
-If you have written code and want it merged you will need to create a pull request. Pull requests should be done against the `development` branch, any other branch is likely to get your pull request closed. Attach @rogierknoester as the review for your pull request.
+If you have written code and want it merged you will need to create a pull request. Pull requests should be done against the `development` branch, any other branch is likely to get your pull request closed. Attach @rogierknoester as the reviewer for your pull request.
