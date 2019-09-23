@@ -31,11 +31,19 @@ If you are also the person who will write code for the issue, assign the issue t
 ### Contributing code
 Fork the [project](https://github.com/HIInstituteForICT/workplacelearning) and clone it. Use git-flow to create a feature/* branch, if you're working on a feature. Write your code, and preferably add unit tests. When done, create a pull request from your feature branch.
 
+
+***
+Don't forget to rebase your code whenever changes in `development` happen!
+***
+
+
 ##### Style
-Please use [PHP-CS-Fixer](https://github.com/FriendsOfPHP/PHP-CS-Fixer) before you commit. Using PHP CS Fixer can be made easy by, for example, using PHPStorm and using the PHP CS Fixer inspection to notify you style errors.
+Please use [PHP-CS-Fixer](https://github.com/FriendsOfPHP/PHP-CS-Fixer) before you commit. Using PHP CS Fixer can be made easy by, for example, using PHPStorm and using the PHP CS Fixer inspection to notify you of style errors.
 Use the `.php_cs` config.
 
 
 
 ### Pull requests
-If you have written code and want it merged you will need to create a pull request. Pull requests should be done against the `development` branch, any other branch is likely to get your pull request closed. Attach @rogierknoester as the reviewer for your pull request.
+If you have written code and want it merged you will need to create a pull request. Pull requests should be done against the `development` branch, any other branch will get your pull request closed. Attach @rogierknoester as the reviewer for your pull request. **Please make sure your code can be merged**.
+
+***
