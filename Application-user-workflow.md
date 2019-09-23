@@ -42,15 +42,15 @@ This is all done on the Profile page. Here the created workplace learning period
 The application knows of three types of users. A student, a teacher, and an admin. The Student has access to the functionality described above, whereas teachers and admins have extra functionality.
 
 #### Tips
-Teachers can create tips. Tips consist of one or more coupled statistics, each with a threshold that needs to be reached to become active. Furthermore, tips can also have moments coupled. This means that whenever a certain moment in an internship is reached, for example halfway (45% to 55%) a tip can become activated for the user.
-Tips can be activated for any cohort
+Admins can create tips. Tips consist of one or more coupled statistics, each with a threshold that needs to be reached to become active. Furthermore, tips can also have moments coupled. This means that whenever a certain moment in an internship is reached, for example halfway (45% to 55%) a tip can become activated for the user.
+Tips can be activated for any cohort.
 
 #### Programmes
-Teachers can access the programmes page. In here it is possible to manage each programme and the cohorts of the programme. For example, it is possible to disable a cohort for new sign ups. Cohorts can also have default activity values created. For example, an activity can have a resource person. Some resource persons are used in every internship, so they are created here as a default value. This helps in the analysis of the teachers and admins.
+Admins can access the programmes page. In here it is possible to manage each programme and the cohorts of the programme. For example, it is possible to disable a cohort for new sign ups. Cohorts can also have default activity values created. For example, an activity can have a resource person. Some resource persons are used in every internship, so they are created here as a default value. This helps in the analysis of the teachers and admins.
 
 #### Analysis
-For the purpose of analysis teachers can create analyses on the analysis dashboard. The analyses can be created with raw SQL queries or through a builder. The results of the analyses are shown with graphs.
+For the purpose of analysis admins can create analyses on the analysis dashboard. The analyses can be created with raw SQL queries or through a builder. The results of the analyses are shown with graphs.
 
-#### Admin
+#### User administration
 Admin users can visit the admin page. Here it is possible to see the basic details of every registered user. It is possible to filter on several properties. When a user is selected it is possible to view the workplace learning periods and delete them if necessary.
 This is mostly used to manage test accounts and their generated data on the live platform.
