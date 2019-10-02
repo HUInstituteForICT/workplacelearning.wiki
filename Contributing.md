@@ -29,7 +29,7 @@ If you are also the person who will write code for the issue, assign the issue t
 
 
 ### Contributing code
-Fork the [project](https://github.com/HIInstituteForICT/workplacelearning) and clone it. Use git-flow to create a feature/* branch, if you're working on a feature. Write your code, and preferably add unit tests. When done, create a pull request from your feature branch.
+Fork the [project](https://github.com/HIInstituteForICT/workplacelearning) and clone it. Use git-flow to create a feature/* branch, if you're working on a feature. Working on an existing issue? Assign it to yourself so others know the issue is being fixed! Write your code, and preferably add unit tests. When done, create a pull request from your feature branch.
 
 
 ***
