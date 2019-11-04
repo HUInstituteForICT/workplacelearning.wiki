@@ -57,17 +57,17 @@ Sometimes it is necessary for the next step to run ```docker-compose up -d``` ag
 Create the database schema by running the migrations with
 ```
 # Yes, double php. First denotes container, second calls PHP executable
-docker-compose run php php artisan migrate:refresh --seed
+docker-compose exec php php artisan migrate:refresh --seed
 ```
 
 Updating the database later on can be done by simply running
 ```
-docker-compose run php php artisan migrate
+docker-compose exec php php artisan migrate
 ```
 
 The install is almost finished, run the following command once to generate an encryption key:
 ```
-docker-compose run php php artisan key:generate
+docker-compose exec php php artisan key:generate
 ```
 
 We're done.
@@ -77,7 +77,7 @@ You can now reach the following services:
 | Service       | Location      | 
 | ------------- |:-------------:|
 | Webserver     | localhost     |
-| DB client     | localhost:3306|
+| DB            | localhost:3306|
 | PhpMyAdmin    | localhost:8080|
 | Mailcatcher   | localhost:1080|
 
