@@ -12,7 +12,7 @@ The following items are required when using these instructions.
 The following items are recommended to make your life easier.
 
 - PHPStorm to make use of pre-configured Xdebug
-- PHP >= 7.1 installed
+- PHP >= 7.4 installed
 - Composer (http://getcomposer.org)
 - NodeJS (https://nodejs.org)
 - Yarn (https://yarnpkg.com)
@@ -82,6 +82,12 @@ You can now reach the following services:
 | Mailcatcher   | localhost:1080|
 
 When registering a new account is might be necessary to increase the account's rights to teacher or admin. This should be done through the PhpMyAdmin service. The login details of the database are found in the ```.env``` file.
+
+**Note:** If you get a "Permission denied" or HTTP 500 error when opening the webpage, make sure that PHP has write access to the "bootstrap/cache" folder and the "storage" folder. You can achieve this with chmod 777, but this is insecure. By replacing the ownership of the two folders the same effect will be achieved. The numbers "33" in the command below are the user ID and group ID for "www-data", the user/group used by PHP (in the Docker container).
+```
+chown 33:33 bootstrap/cache -R
+chown 33:33 storage -R
+```
 
 #### Compiling assets
 Javascript and CSS assets have compiled versions in the repository. This is a necessary evil currently and might change in the future.
