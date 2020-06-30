@@ -570,8 +570,8 @@ This improves code efficiency and understandability
 
 ```css 
 <!-- Not recommended -->
-padding=right: 2em
-padding-botom: 3em
+padding-right: 2em
+padding-bottom: 3em
 padding-left: 2em
 ```
 
