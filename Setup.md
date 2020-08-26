@@ -83,6 +83,12 @@ You can now reach the following services:
 
 The application itself enforces HTTPS (Secure HTTP). Please note that this is not the case for phpMyAdmin and Mailcatcher. If you need to reach these services, please make sure you are reaching those services by using HTTP (the insecure variant).
 
+If you get a "Permission denied" or HTTP 500 error when opening the webpage, make sure that the PHP Docker container has write access to the "bootstrap/cache" folder and the "storage" folder. You can do this by replacing the ownership of the two folders. The numbers "33" in the command below are the user ID and group ID for "www-data", the user/group used by PHP (in the Docker container).
+```
+chown 33:33 bootstrap/cache -R
+chown 33:33 storage -R
+```
+
 When registering a new account is might be necessary to increase the accounts rights to teacher or admin. This should be done through the PhpMyAdmin service. The login details of the database are found in the ```.env``` file (`DB_USERNAME` and `DB_PASSWORD`).
 
 
