@@ -124,3 +124,13 @@ docker-compose exec php ./vendor/bin/phpunit
 Please note:_ Unit tests are currently untested and/or broken due to software upgrades._
 
 
+## Troubleshooting
+It is possible that the workplacelearning environment gets broken. Most of the time this is caused by stale (old) Docker images. You can get rid of the old images by running the following three commands.
+
+```
+docker-compose down
+docker image prune -a
+docker system prune
+```
+
+After running these three commands, run the Docker environment by executing `docker-compose up -d`. This will take a while, because the new Docker images are being downloaded and built.
