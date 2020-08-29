@@ -1,15 +1,16 @@
 ## Getting Started
 
-These instructions will help setup the development environment using docker. It is also possible to run without docker, however no instructions are provided for that.
+These instructions will help setup the development environment using docker. It is also possible to run the environment without docker, however there are no instructions provided for that.
 
 
 ### Required
 The following items are required when using these instructions.
 
 - Docker
-  - You can download _Docker Desktop for Windows_ [here](https://hub.docker.com/editions/community/docker-ce-desktop-windows).
-  - Please note that this application **does not** support Windows 10 Home. Alternatively, you can use virtualization software like [VirtualBox](https://www.virtualbox.org/) to run Docker inside a virtual machine.
-
+  - If you are using Windows, you can download _Docker Desktop for Windows_ [here](https://hub.docker.com/editions/community/docker-ce-desktop-windows).
+     - Different instructions are needed for Windows 10 Home. Read these instructions [here](https://docs.docker.com/docker-for-windows/install-windows-home/).
+  - If you are using a Mac, you can download _Docker Desktop for Mac_ [here](https://hub.docker.com/editions/community/docker-ce-desktop-mac).
+  - If you are using Linux, or using a virtual machine running Linux, you can read instructions on how to install _Docker Engine on Ubuntu_ [here](https://docs.docker.com/engine/install/ubuntu/).
 
 #### Recommended
 It is recommended, but not neccessary, to install the following tools on your development environment. This makes your life easier.
@@ -25,21 +26,21 @@ It is recommended, but not neccessary, to install the following tools on your de
 
 _**For convenience sake the PHP container is able to run composer and yarn commands. However, it is often easier to run them outside of Docker.**_
 
-First clone the repository (or use the HTTPS clone version)
+First clone the repository.
 ```
-git clone git@github.com:HuInstituteForICT/workplacelearning.git
+git clone https://github.com/HUinstituteforICT/workplacelearning.git
 ```
 
-Enter the project folder
+After cloning, enter the project folder.
 ```
 cd workplacelearning
 ```
 
-
-
 Make a copy of the `.env.example` file, and name it `.env`.
 If you want to use the development version of workplacelearning it is not necessary to configure the values inside.
-
+```
+cp .env.example .env
+```
 
 Now start the other containers with the following command below. Please note that running the application for the first time can take up to 30 minutes. This time could be better, or worse, dependent of your internet connection, processor, hard disk, etc.
 ```
@@ -47,17 +48,11 @@ docker-compose up -d
 ```
 
 
-After the Docker environment is up and running, you need to install the PHP dependencies. This can be done through the PHP Docker container, or if you have Composer installed in your local development environment, you can use that.
+After the Docker environment is up and running, you need to install the PHP dependencies. This can be done through the PHP Docker container, or if you have Composer installed in your local development environment, you can use that by running `composer install`.
 
 ```
 docker-compose exec php composer install
-
-or
-
-composer install
 ```
-
-
 
 When the PHP dependencies are installed, you need to create the database schema. This is done by running the migrations with the following command.
 ```
@@ -72,16 +67,23 @@ docker-compose exec php php artisan key:generate
 
 We're done.
 
+## After installing
 You can now reach the following services:  
 
 | Service       | Location         | 
 | ------------- |:-------------:   |
 | Webserver     | localhost (HTTPS)|
-| Database      | localhost:3306   |
-| PhpMyAdmin    | localhost:8080   |
-| Mailcatcher   | localhost:1080   |
+| Database*     | localhost:3306   |
+| PhpMyAdmin*   | localhost:8080   |
+| Mailcatcher*  | localhost:1080   |
+
+*These services are only reachable in the development version.
 
 The application itself enforces HTTPS (Secure HTTP). Please note that this is not the case for phpMyAdmin and Mailcatcher. If you need to reach these services, please make sure you are reaching those services by using HTTP (the insecure variant).
+
+When registering a new account it might be necessary to increase the accounts rights to teacher or admin. This should be done through the PhpMyAdmin service. The login details of the database are found in the ```.env``` file (`DB_USERNAME` and `DB_PASSWORD`). When logged in, you can find a list of all user accounts in the ```student``` table. In this table, change the ```userlevel``` of the account you have registered to teacher (level 1) or admin (level 2). It is recommended to create in your local environment at least one admin account, one teacher account, and two student accounts (one for producing, one for acting). These four accounts will cover all functionality of the workplacelearning application.
+
+As of August 2020 it is now mandatory to activate your workplacelearning account by email. In the local development environment, you can see all mail traffic generated by the workplacelearning application by browsing to the mailcatcher in your webbrowser.
 
 If you get a "Permission denied" or HTTP 500 error when opening the webpage, make sure that the PHP Docker container has write access to the "bootstrap/cache" folder and the "storage" folder. You can do this by replacing the ownership of the two folders. The numbers "33" in the command below are the user ID and group ID for "www-data", the user/group used by PHP (in the Docker container).
 ```
@@ -89,14 +91,11 @@ chown 33:33 bootstrap/cache -R
 chown 33:33 storage -R
 ```
 
-When registering a new account is might be necessary to increase the accounts rights to teacher or admin. This should be done through the PhpMyAdmin service. The login details of the database are found in the ```.env``` file (`DB_USERNAME` and `DB_PASSWORD`).
-
-
 #### Compiling assets
 At this moment, Javascript and CSS assets have compiled versions in the repository. This might change in the future. 
 Javascript and CSS should be compiled after every asset update.
 Asset compilation can be done using Laravel Mix.
-**Please notice that these commands should only be run if these assets are changed.**
+**These commands should only be run if these assets are changed.**
 
 This requires that the dependencies are installed, install them with:
 ```
@@ -121,7 +120,7 @@ Alternatively you can execute it in the PHP container by running:
 ```
 docker-compose exec php ./vendor/bin/phpunit
 ```
-Please note:_ Unit tests are currently untested and/or broken due to software upgrades._
+Please note that unit tests are currently untested and/or broken due to software upgrades.
 
 
 ## Troubleshooting
